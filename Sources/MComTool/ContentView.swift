@@ -297,11 +297,13 @@ struct HomeView: View {
 struct SettingsView: View {
     @EnvironmentObject var store: AppStore
     @AppStorage("appearance") private var appearance = "system"
+    @AppStorage(UpdateChecker.automaticKey) private var automaticUpdates = true
     var body: some View {
         Form {
             Picker("外观", selection: $appearance) { Text("跟随系统").tag("system"); Text("浅色").tag("light"); Text("深色").tag("dark") }
             Section("连接配置") { HStack { Button("导入…", action: store.importProfiles); Button("导出…", action: store.exportProfiles) }; Text("连接参数和快捷指令自动保存。MQTT 密码仅用于本次运行，不写入配置。").font(.caption).foregroundStyle(.secondary) }
-            Section("关于") { Text("MComTool \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.3.2")").font(.headline); Text("macOS 原生通信调试与开发工具箱"); Text("SwiftUI · Apple Network · CryptoKit").font(.caption).foregroundStyle(.secondary) }
-        }.formStyle(.grouped).padding(20).frame(width: 520, height: 350)
+            Toggle("启动时自动检查更新", isOn: $automaticUpdates)
+            Section("关于") { Text("MComTool \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—")").font(.headline); Text("macOS 原生通信调试与开发工具箱"); Text("SwiftUI · Apple Network · CryptoKit").font(.caption).foregroundStyle(.secondary) }
+        }.formStyle(.grouped).padding(20).frame(width: 520, height: 400)
     }
 }

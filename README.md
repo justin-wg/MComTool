@@ -7,9 +7,15 @@
   <img alt="SwiftUI and AppKit" src="https://img.shields.io/badge/SwiftUI-AppKit-167589">
   <a href="LICENSE"><img alt="GPLv3 license" src="https://img.shields.io/badge/license-GPLv3-3465a4"></a>
 </p>
-<p align="center"><a href="#features">Features</a> · <a href="#text-diff">Text Diff</a> · <a href="#build-and-run">Build and run</a></p>
+<p align="center"><a href="https://github.com/justin-wg/MComTool/releases/latest">Download</a> · <a href="#features">Features</a> · <a href="#text-diff">Text Diff</a> · <a href="#build-and-run">Build and run</a></p>
 
 ![Workspace with five protocol launchers, favorite tools and the categorized tool catalog](docs/screenshots/en/workspace.png)
+
+## Install and update
+
+Download `MComTool-macOS-arm64.zip` from [GitHub Releases](https://github.com/justin-wg/MComTool/releases/latest), unzip it, and drag MComTool into Applications. The build runs on Apple Silicon with macOS 13 or later. It is signed locally and has not been notarized by Apple.
+
+Starting with 1.3.3, MComTool checks for a new stable release at launch, at most once a day. To check manually, choose **MComTool → Check for Updates…**. When a newer version is available, choose **Download Update**, quit the app and replace it with the unzipped copy. You can turn off automatic checks in Settings.
 
 ## Features
 
@@ -45,6 +51,10 @@ The script builds for the current Mac and signs the app locally. Run `./scripts/
 | ⌘Return | Run the current tool or send data |
 
 The workspace, tool catalog and Text Diff support English and Simplified Chinese. Some specialized tool controls and diagnostics use Chinese. macOS uses your preferred app language when the packaged app launches.
+
+### Publish a new version
+
+Update the version and build number in `Resources/Info.plist`, run `./scripts/test.sh`, then run `./scripts/package-release.sh` on an Apple Silicon Mac. The script prints the ZIP’s SHA-256 checksum. Push the source commit and create a GitHub Release for that commit with the matching `vMAJOR.MINOR.PATCH` tag. Attach `dist/MComTool-macOS-arm64.zip` and publish it as the latest stable release. The in-app checker and the download link both follow that release.
 
 ## License
 

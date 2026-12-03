@@ -3,16 +3,21 @@ import SwiftUI
 @main
 struct MComToolApp: App {
     @StateObject private var store = AppStore()
+    @StateObject private var updater = UpdateChecker()
     @AppStorage("appearance") private var appearance = "system"
     var body: some Scene {
         WindowGroup {
             ContentView().environmentObject(store)
                 .preferredColorScheme(appearance == "dark" ? .dark : appearance == "light" ? .light : nil)
                 .frame(minWidth: 1060, minHeight: 720)
+                .task { await updater.check(automatically: true) }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in store.shutdown() }
         }
         .defaultSize(width: 1320, height: 880)
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button("检查更新…") { Task { await updater.check() } }
+            }
             CommandGroup(after: .textEditing) {
                 Button("搜索工具或会话") { NotificationCenter.default.post(name: .init("MComTool.focusSearch"), object: nil) }.keyboardShortcut("f")
             }

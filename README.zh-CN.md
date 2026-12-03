@@ -7,9 +7,15 @@
   <img alt="SwiftUI 与 AppKit" src="https://img.shields.io/badge/SwiftUI-AppKit-167589">
   <a href="LICENSE"><img alt="GPLv3 许可证" src="https://img.shields.io/badge/license-GPLv3-3465a4"></a>
 </p>
-<p align="center"><a href="#主要功能">主要功能</a> · <a href="#文本差异比较">文本差异比较</a> · <a href="#构建与运行">构建与运行</a> · <a href="docs/guide.zh-CN.md">详细手册</a></p>
+<p align="center"><a href="https://github.com/justin-wg/MComTool/releases/latest">下载最新版</a> · <a href="#主要功能">主要功能</a> · <a href="#文本差异比较">文本差异比较</a> · <a href="#构建与运行">构建与运行</a> · <a href="docs/guide.zh-CN.md">详细手册</a></p>
 
 ![中文工作台中的五种协议入口、收藏工具和分类目录](docs/screenshots/zh-CN/workspace.png)
+
+## 安装与更新
+
+从 [GitHub Releases](https://github.com/justin-wg/MComTool/releases/latest) 下载 `MComTool-macOS-arm64.zip`（Apple Silicon，macOS 13 或以上），解压并将 MComTool 拖入“应用程序”。发布包使用本地签名，未经 Apple 公证。
+
+从 1.3.3 起，应用启动时每天最多自动检查一次新的稳定版。也可以随时选择 **MComTool → 检查更新…**。发现新版后，点击 **下载更新**，退出应用，再用解压出的新版替换旧版。可在设置中关闭自动检查。
 
 ## 主要功能
 
@@ -45,6 +51,10 @@ open dist/MComTool.app
 | ⌘Return | 运行当前工具或发送数据 |
 
 工作台、工具目录和文本差异比较支持简体中文与英文，部分专用工具控件及诊断信息使用中文。打包后的应用启动时会读取 macOS 的应用首选语言。各协议的配置方法、文件限制及更多示例见[详细手册](docs/guide.zh-CN.md)。
+
+### 发布后续版本
+
+在 `Resources/Info.plist` 更新版本号和构建号，运行 `./scripts/test.sh`，然后在 Apple Silicon Mac 上执行 `./scripts/package-release.sh`。脚本会输出 ZIP 的 SHA-256 校验值。推送源码后，为该提交创建 GitHub Release，标签使用与应用版本一致的 `v主版本.次版本.修订号`。上传 `dist/MComTool-macOS-arm64.zip` 并发布为最新稳定版，应用内检查和说明页的下载入口就会跟随该版本。
 
 ## 许可证
 

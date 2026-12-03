@@ -155,3 +155,15 @@
 "已复制" = "Copied";
 "已复制到剪贴板" = "Copied to Clipboard";
 "复制" = "Copy";
+"检查更新…" = "Check for Updates…";
+"软件更新" = "Software Update";
+"启动时自动检查更新" = "Automatically check for updates at launch";
+"请从打包的 MComTool.app 中检查更新。" = "Open the packaged MComTool.app to check for updates.";
+"MComTool %@ 可供下载" = "MComTool %@ is available";
+"当前版本为 %@。下载后请退出 MComTool，解压并替换原应用。" = "You are using version %@. After downloading, quit MComTool, unzip the archive and replace your existing app.";
+"下载更新" = "Download Update";
+"稍后" = "Later";
+"MComTool %@ 已是最新版本。" = "MComTool %@ is up to date.";
+"此版本缺少适用于当前架构的安装包。" = "This release has no package for your Mac’s architecture.";
+"暂时无法检查版本，请稍后重试或查看 GitHub Releases。" = "Unable to check for updates. Try again later or visit GitHub Releases.";
+"查看发布页" = "View Releases";
