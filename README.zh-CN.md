@@ -54,7 +54,7 @@ open dist/MComTool.app
 
 ### 发布后续版本
 
-在 `Resources/Info.plist` 更新版本号和构建号，运行 `./scripts/test.sh`，然后在 Apple Silicon Mac 上执行 `./scripts/package-release.sh`。脚本会输出 ZIP 的 SHA-256 校验值。推送源码后，为该提交创建 GitHub Release，标签使用与应用版本一致的 `v主版本.次版本.修订号`。上传 `dist/MComTool-macOS-arm64.zip` 并发布为最新稳定版，应用内检查和说明页的下载入口就会跟随该版本。
+在 `Resources/Info.plist` 更新版本号和构建号并推送源码提交。向 GitHub 推送与之匹配的 `v主版本.次版本.修订号` 标签或 `release/v主版本.次版本.修订号` 分支即可发版。GitHub Actions 会在 Apple Silicon Mac 上运行测试、打包、校验，并把 ZIP 发布到 GitHub Releases。应用内检查和下载入口会跟随最新稳定版。如需在本地打包，可运行 `./scripts/package-release.sh`。
 
 ## 许可证
 

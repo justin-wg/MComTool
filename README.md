@@ -54,7 +54,7 @@ The workspace, tool catalog and Text Diff support English and Simplified Chinese
 
 ### Publish a new version
 
-Update the version and build number in `Resources/Info.plist`, run `./scripts/test.sh`, then run `./scripts/package-release.sh` on an Apple Silicon Mac. The script prints the ZIP’s SHA-256 checksum. Push the source commit and create a GitHub Release for that commit with the matching `vMAJOR.MINOR.PATCH` tag. Attach `dist/MComTool-macOS-arm64.zip` and publish it as the latest stable release. The in-app checker and the download link both follow that release.
+Update the version and build number in `Resources/Info.plist` and push the source commit. Push a matching `vMAJOR.MINOR.PATCH` tag or a `release/vMAJOR.MINOR.PATCH` branch. GitHub Actions runs the tests on an Apple Silicon Mac, packages and verifies the app, and publishes the ZIP to GitHub Releases. The in-app checker and download link follow the latest stable release. To build the same archive locally, run `./scripts/package-release.sh`.
 
 ## License
 
