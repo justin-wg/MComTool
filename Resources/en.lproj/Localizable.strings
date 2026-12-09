@@ -160,7 +160,7 @@
 "启动时自动检查更新" = "Automatically check for updates at launch";
 "请从打包的 MComTool.app 中检查更新。" = "Open the packaged MComTool.app to check for updates.";
 "MComTool %@ 可供下载" = "MComTool %@ is available";
-"当前版本为 %@。下载后请退出 MComTool，解压并替换原应用。" = "You are using version %@. After downloading, quit MComTool, unzip the archive and replace your existing app.";
+"当前版本为 %@。下载后请退出 MComTool，打开 DMG，将新版拖入“应用程序”并选择替换。" = "You are using version %@. After downloading, quit MComTool, open the DMG, drag MComTool into Applications and choose Replace.";
 "下载更新" = "Download Update";
 "稍后" = "Later";
 "MComTool %@ 已是最新版本。" = "MComTool %@ is up to date.";

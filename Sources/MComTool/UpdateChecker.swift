@@ -45,7 +45,7 @@ final class UpdateChecker: ObservableObject {
             if let update {
                 let alert = NSAlert()
                 alert.messageText = String(format: L10n.text("MComTool %@ 可供下载"), update.version)
-                alert.informativeText = String(format: L10n.text("当前版本为 %@。下载后请退出 MComTool，解压并替换原应用。"), installed)
+                alert.informativeText = String(format: L10n.text("当前版本为 %@。下载后请退出 MComTool，打开 DMG，将新版拖入“应用程序”并选择替换。"), installed)
                 alert.addButton(withTitle: L10n.text("下载更新"))
                 alert.addButton(withTitle: L10n.text("稍后"))
                 if alert.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(update.download) }

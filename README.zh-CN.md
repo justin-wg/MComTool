@@ -13,9 +13,11 @@
 
 ## 安装与更新
 
-从 [GitHub Releases](https://github.com/justin-wg/MComTool/releases/latest) 下载 `MComTool-macOS-arm64.zip`（Apple Silicon，macOS 13 或以上），解压并将 MComTool 拖入“应用程序”。发布包使用本地签名，未经 Apple 公证。
+从 [GitHub Releases](https://github.com/justin-wg/MComTool/releases/latest) 下载 `MComTool-macOS-arm64.dmg`（Apple Silicon，macOS 13 或以上），打开磁盘映像，将 MComTool 拖入“应用程序”。发布包使用本地签名，未经 Apple 公证。
 
-从 1.3.3 起，应用启动时每天最多自动检查一次新的稳定版。也可以随时选择 **MComTool → 检查更新…**。发现新版后，点击 **下载更新**，退出应用，再用解压出的新版替换旧版。可在设置中关闭自动检查。
+1.4.0 及更早版本只识别 ZIP 安装包，请手动下载安装一次 DMG。
+
+从 1.4.1 起，应用启动时每天最多自动检查一次新的稳定版。也可以随时选择 **MComTool → 检查更新…**。发现新版后，点击 **下载更新**，退出应用，打开 DMG，将新版拖入“应用程序”，选择**替换**，然后推出磁盘映像。可在设置中关闭自动检查。
 
 ## 主要功能
 
@@ -66,7 +68,7 @@ open dist/MComTool.app
 
 ### 发布后续版本
 
-在 `Resources/Info.plist` 更新版本号和构建号并推送源码提交。向 GitHub 推送与之匹配的 `v主版本.次版本.修订号` 标签或 `release/v主版本.次版本.修订号` 分支即可发版。GitHub Actions 会在 Apple Silicon Mac 上运行测试、打包、校验，并把 ZIP 发布到 GitHub Releases。应用内检查和下载入口会跟随最新稳定版。如需在本地打包，可运行 `./scripts/package-release.sh`。
+在 `Resources/Info.plist` 更新版本号和构建号并推送源码提交。向 GitHub 推送与之匹配的 `v主版本.次版本.修订号` 标签或 `release/v主版本.次版本.修订号` 分支即可发版。GitHub Actions 会在 Apple Silicon Mac 上运行测试、打包、校验，并把 DMG 发布到 GitHub Releases。应用内检查和下载入口会跟随最新稳定版。如需在本地打包，可运行 `./scripts/package-release.sh`。
 
 ## 许可证
 

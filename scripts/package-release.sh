@@ -5,10 +5,30 @@ cd "$(dirname "$0")/.."
 app="dist/MComTool.app"
 codesign --verify --strict --deep "$app"
 arch="$(lipo -archs "$app/Contents/MacOS/MComTool")"
-archive="dist/MComTool-macOS-$arch.zip"
-temp="$(mktemp -d dist/.package.XXXXXX)"
-trap 'rmdir "$temp" 2>/dev/null || true' EXIT
-ditto -c -k --sequesterRsrc --keepParent "$app" "$temp/release.zip"
-unzip -tq "$temp/release.zip"
-mv "$temp/release.zip" "$archive"
-shasum -a 256 "$archive"
+image="dist/MComTool-macOS-$arch.dmg"
+temp="$(mktemp -d "$PWD/dist/.package.XXXXXX")"
+mount="$temp/mount"
+mounted=false
+cleanup() {
+  if $mounted; then
+    hdiutil detach "$mount" || return 1
+  fi
+  rm -rf "$temp"
+}
+trap cleanup EXIT
+
+mkdir "$temp/root" "$mount"
+ditto "$app" "$temp/root/MComTool.app"
+ln -s /Applications "$temp/root/Applications"
+hdiutil create -volname MComTool -fs HFS+ -format UDZO -srcfolder "$temp/root" "$temp/release.dmg"
+hdiutil verify "$temp/release.dmg"
+hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$temp/release.dmg"
+mounted=true
+test "$(readlink "$mount/Applications")" = /Applications
+codesign --verify --strict --deep "$mount/MComTool.app"
+cmp "$app/Contents/MacOS/MComTool" "$mount/MComTool.app/Contents/MacOS/MComTool"
+cmp "$app/Contents/Info.plist" "$mount/MComTool.app/Contents/Info.plist"
+hdiutil detach "$mount"
+mounted=false
+mv "$temp/release.dmg" "$image"
+shasum -a 256 "$image"

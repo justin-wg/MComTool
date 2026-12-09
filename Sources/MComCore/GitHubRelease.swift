@@ -23,7 +23,7 @@ public struct GitHubRelease: Decodable {
         let latest = try Self.components(version)
         guard current.lexicographicallyPrecedes(latest) else { return nil }
 
-        let filename = "MComTool-macOS-\(architecture).zip"
+        let filename = "MComTool-macOS-\(architecture).dmg"
         guard assets.contains(where: { $0.name == filename && $0.state == "uploaded" && $0.size > 0 }) else {
             throw ReleaseError.missingAsset
         }

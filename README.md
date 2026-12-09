@@ -13,9 +13,11 @@
 
 ## Install and update
 
-Download `MComTool-macOS-arm64.zip` from [GitHub Releases](https://github.com/justin-wg/MComTool/releases/latest), unzip it, and drag MComTool into Applications. The build runs on Apple Silicon with macOS 13 or later. It is signed locally and has not been notarized by Apple.
+Download `MComTool-macOS-arm64.dmg` from [GitHub Releases](https://github.com/justin-wg/MComTool/releases/latest), open the disk image, and drag MComTool into Applications. The build runs on Apple Silicon with macOS 13 or later. It is signed locally and has not been notarized by Apple.
 
-Starting with 1.3.3, MComTool checks for a new stable release at launch, at most once a day. To check manually, choose **MComTool → Check for Updates…**. When a newer version is available, choose **Download Update**, quit the app and replace it with the unzipped copy. You can turn off automatic checks in Settings.
+If you are running 1.4.0 or earlier, download the DMG manually once. Older versions only recognize ZIP packages.
+
+Starting with 1.4.1, MComTool checks for a new stable release at launch, at most once a day. To check manually, choose **MComTool → Check for Updates…**. When a newer version is available, choose **Download Update**, quit the app, open the DMG and drag MComTool into Applications. Choose **Replace** and eject the disk image. You can turn off automatic checks in Settings.
 
 ## Features
 
@@ -66,7 +68,7 @@ The workspace, tool catalog and Text Diff support English and Simplified Chinese
 
 ### Publish a new version
 
-Update the version and build number in `Resources/Info.plist` and push the source commit. Push a matching `vMAJOR.MINOR.PATCH` tag or a `release/vMAJOR.MINOR.PATCH` branch. GitHub Actions runs the tests on an Apple Silicon Mac, packages and verifies the app, and publishes the ZIP to GitHub Releases. The in-app checker and download link follow the latest stable release. To build the same archive locally, run `./scripts/package-release.sh`.
+Update the version and build number in `Resources/Info.plist` and push the source commit. Push a matching `vMAJOR.MINOR.PATCH` tag or a `release/vMAJOR.MINOR.PATCH` branch. GitHub Actions runs the tests on an Apple Silicon Mac, packages and verifies the app, and publishes the DMG to GitHub Releases. The in-app checker and download link follow the latest stable release. To build the same disk image locally, run `./scripts/package-release.sh`.
 
 ## License
 

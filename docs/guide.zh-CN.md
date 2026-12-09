@@ -4,7 +4,7 @@ macOS 原生通信调试与开发工具箱。SwiftUI / AppKit 界面，协议与
 
 ## 运行
 
-直接打开 `dist/MComTool.app`。当前版本为 1.4.0，发布包为 Apple Silicon（arm64），最低 macOS 13；本次构建与验证环境为 macOS 27.0.1 / Swift 6.4。
+打开 `MComTool-macOS-arm64.dmg`，将 MComTool 拖到“应用程序”后推出磁盘映像。更新前先退出旧版。1.4.0 及更早版本需手动下载一次 DMG，之后可在 MComTool 菜单中检查更新。本地构建也可以直接打开 `dist/MComTool.app`。当前版本为 1.4.1，发布包为 Apple Silicon（arm64），最低 macOS 13；本次构建与验证环境为 macOS 27.0.1 / Swift 6.4。
 
 源码构建：
 
