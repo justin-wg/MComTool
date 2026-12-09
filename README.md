@@ -7,7 +7,7 @@
   <img alt="SwiftUI and AppKit" src="https://img.shields.io/badge/SwiftUI-AppKit-167589">
   <a href="LICENSE"><img alt="GPLv3 license" src="https://img.shields.io/badge/license-GPLv3-3465a4"></a>
 </p>
-<p align="center"><a href="https://github.com/justin-wg/MComTool/releases/latest">Download</a> · <a href="#features">Features</a> · <a href="#text-diff">Text Diff</a> · <a href="#build-and-run">Build and run</a></p>
+<p align="center"><a href="https://github.com/justin-wg/MComTool/releases/latest">Download</a> · <a href="#features">Features</a> · <a href="#video-and-audio">Video and Audio</a> · <a href="#text-diff">Text Diff</a> · <a href="#build-and-run">Build and run</a></p>
 
 ![Workspace with five protocol launchers, favorite tools and the categorized tool catalog](docs/screenshots/en/workspace.png)
 
@@ -21,8 +21,20 @@ Starting with 1.3.3, MComTool checks for a new stable release at launch, at most
 
 - **Five protocols in one workspace.** Run a TCP client or multi-client server, send UDP datagrams, exchange serial bytes, poll Modbus RTU registers or publish and subscribe over MQTT 3.1.1. Open another tool while your sessions stay connected.
 - **Inspect traffic as it arrives.** Read incoming and outgoing bytes in hex or text, save frequently used commands and export a session log.
-- **36 developer tools.** Format JSON, XML and TOML, inspect HTTP responses, compare files by checksum, decode QR codes, calculate subnets and generate typed models. Search by name or pin a tool with the star in its header.
+- **38 developer tools.** Format JSON, XML and TOML, inspect HTTP responses, compare files by checksum, decode QR codes, calculate subnets and generate typed models. Search by name or pin a tool with the star in its header.
 - **A catalog organized by task.** Use the category menu to narrow the workspace to networking, text processing, files or another tool family. The sidebar keeps your sessions within reach.
+
+## Video and Audio
+
+Drag a local file into **Video Tools**. Mark the start and end during playback or type precise times. Add a transparent logo, save a frame as PNG, or export MP4 or MOV with H.264 or HEVC. To shrink a recording, try **50%** of the source bitrate and check the estimated size. You can also limit resolution and frame rate.
+
+![Video Tools with a logo preview, a 2.5-second selection and video compression settings](docs/screenshots/en/video.png)
+
+Choose **Extract Audio** to save a single track. In **Video → Audio**, you can select a track to keep, remove audio or replace it. **Audio Tools** shows file details and a clickable waveform. Trim the selection and adjust volume, sample rate and channels before exporting.
+
+![Audio Tools showing a WAV waveform and AAC export settings](docs/screenshots/en/audio.png)
+
+MComTool reads formats supported by macOS. M4A (AAC or ALAC), WAV and AIFF use native encoders. MP3, FLAC and Opus export require a local FFmpeg installation. Files stay on your Mac.
 
 ## Text Diff
 

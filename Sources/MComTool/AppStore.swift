@@ -15,6 +15,8 @@ final class AppStore: ObservableObject {
     lazy var propertyListTools = PropertyListToolModel()
     lazy var bundleTools = BundleToolModel()
     lazy var portTools = PortProcessToolModel()
+    lazy var videoTools = MediaToolModel(video: true)
+    lazy var audioTools = MediaToolModel(video: false)
     lazy var imageTools = ImageToolModel()
     lazy var qrCodeTools = QRCodeToolModel()
     lazy var fileHashTools = FileHashToolModel()
@@ -49,7 +51,7 @@ final class AppStore: ObservableObject {
         subscriptions[session.id] = session.$config.dropFirst().debounce(for: .milliseconds(400), scheduler: RunLoop.main).sink { [weak self] _ in self?.persist() }
     }
     func persist() { if let data = try? JSONEncoder().encode(sessions.map(\.config)) { UserDefaults.standard.set(data, forKey: "sessions.v1") } }
-    func shutdown() { bonjourTools.stop(); qrCodeTools.cancelCapture(restoreWindow: false); batchFileTools.cancel(); aesTools.cancel(); speedTestTools.shutdown(); documentConvertTools.cancel(); persist(); sessions.forEach { $0.disconnect() } }
+    func shutdown() { videoTools.cancel(); audioTools.cancel(); bonjourTools.stop(); qrCodeTools.cancelCapture(restoreWindow: false); batchFileTools.cancel(); aesTools.cancel(); speedTestTools.shutdown(); documentConvertTools.cancel(); persist(); sessions.forEach { $0.disconnect() } }
     func exportProfiles() { do { let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]; try FileActions.save(try encoder.encode(sessions.map(\.config)), name: "MComTool-connections.json", type: .json) } catch { notice = error.localizedDescription } }
     func importProfiles() {
         do {

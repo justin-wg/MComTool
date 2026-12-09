@@ -43,17 +43,19 @@ struct TrafficEntry: Identifiable {
 struct RegisterValue: Identifiable { let address: Int, value: UInt16; var id: Int { address } }
 
 enum ToolCategory: String, CaseIterable, Identifiable {
-    case crypto = "加密与编码", format = "数据格式", colors = "图像与设计", time = "日期与时间", web = "Web 开发", network = "网络工具", text = "文本处理", hardware = "硬件辅助", files = "文件与数据", system = "系统与应用"
+    case crypto = "加密与编码", format = "数据格式", colors = "图像与设计", media = "音视频", time = "日期与时间", web = "Web 开发", network = "网络工具", text = "文本处理", hardware = "硬件辅助", files = "文件与数据", system = "系统与应用"
     var id: String { rawValue }
-    var icon: String { switch self { case .crypto: return "lock.shield"; case .format: return "curlybraces"; case .colors: return "paintpalette"; case .time: return "clock"; case .web: return "globe"; case .network: return "network"; case .text: return "text.alignleft"; case .hardware: return "cpu"; case .files: return "doc.richtext"; case .system: return "macwindow" } }
-    var color: Color { switch self { case .crypto: return .indigo; case .format: return .blue; case .colors: return .pink; case .time: return .orange; case .web: return .cyan; case .network: return .teal; case .text: return .purple; case .hardware: return .green; case .files: return .orange; case .system: return .mint } }
+    var icon: String { switch self { case .crypto: return "lock.shield"; case .format: return "curlybraces"; case .colors: return "paintpalette"; case .media: return "film.stack"; case .time: return "clock"; case .web: return "globe"; case .network: return "network"; case .text: return "text.alignleft"; case .hardware: return "cpu"; case .files: return "doc.richtext"; case .system: return "macwindow" } }
+    var color: Color { switch self { case .crypto: return .indigo; case .format: return .blue; case .colors: return .pink; case .media: return .indigo; case .time: return .orange; case .web: return .cyan; case .network: return .teal; case .text: return .purple; case .hardware: return .green; case .files: return .orange; case .system: return .mint } }
 }
 enum DeveloperTool: String, CaseIterable, Identifiable {
-    case hash, aes, rsa, encoding, random, formatter, jsonPointer, color, date, duration, http, status, url, jwt, html, subnet, address, diff, statistics, lines, regex, checksum, number, uuid, plist, bundle, ports, image, qrCode, bonjour, fileHash, hexFile, objectGenerator, batchFiles, speedTest, documentConvert
+    case hash, aes, rsa, encoding, random, formatter, jsonPointer, color, date, duration, http, status, url, jwt, html, subnet, address, diff, statistics, lines, regex, checksum, number, uuid, plist, bundle, ports, image, qrCode, bonjour, fileHash, hexFile, objectGenerator, batchFiles, speedTest, documentConvert, video, audio
     var id: String { rawValue }
     var title: String { L10n.text(titleKey) }
     private var titleKey: String {
         switch self {
+        case .video: return "视频处理"
+        case .audio: return "音频处理"
         case .hash: return "哈希 / HMAC"; case .aes: return "AES 加解密"; case .rsa: return "RSA 密钥与签名"; case .encoding: return "编码转换"; case .random: return "随机数与密码"
         case .formatter: return "JSON / XML / TOML"; case .jsonPointer: return "JSON 路径提取"; case .color: return "颜色选择与配色"; case .date: return "日期与时间戳"; case .duration: return "时间差计算"
         case .http: return "HTTP 请求"; case .status: return "HTTP 状态码"; case .url: return "URL 解析与编码"; case .jwt: return "JWT 解码"; case .html: return "HTML 实体转换"
@@ -68,6 +70,7 @@ enum DeveloperTool: String, CaseIterable, Identifiable {
     }
     var category: ToolCategory {
         switch self {
+        case .video, .audio: return .media
         case .hash, .aes, .rsa, .encoding, .random, .uuid: return .crypto
         case .formatter, .jsonPointer, .plist, .objectGenerator: return .format
         case .color, .image, .qrCode: return .colors
@@ -82,6 +85,8 @@ enum DeveloperTool: String, CaseIterable, Identifiable {
     }
     var icon: String {
         switch self {
+        case .video: return "film"
+        case .audio: return "waveform"
         case .image: return "photo"
         case .qrCode: return "qrcode"
         case .bundle: return "shippingbox"
@@ -99,6 +104,8 @@ enum DeveloperTool: String, CaseIterable, Identifiable {
     var description: String { L10n.text(descriptionKey) }
     private var descriptionKey: String {
         switch self {
+        case .video: return "视频信息、裁切、Logo、音轨提取与替换、转码压缩"
+        case .audio: return "音频信息、片段裁切、格式转换、采样率与声道"
         case .hash: return "MD5、SHA 系列与 HMAC · 本地计算"
         case .aes: return "GCM / CBC / ECB / CTR / CFB / OFB · 填充与 IV"
         case .rsa: return "生成 PEM 密钥、OAEP 加解密与 PSS 签名"

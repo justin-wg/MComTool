@@ -42,6 +42,8 @@ struct ToolView: View {
             else if tool == .plist { PropertyListToolView(model: store.propertyListTools) }
             else if tool == .bundle { BundleToolView(model: store.bundleTools) }
             else if tool == .ports { PortProcessToolView(model: store.portTools) }
+            else if tool == .video { MediaToolView(model: store.videoTools) }
+            else if tool == .audio { MediaToolView(model: store.audioTools) }
             else if tool == .image { ImageToolView(model: store.imageTools) }
             else if tool == .qrCode { QRCodeToolView(model: store.qrCodeTools) }
             else if tool == .bonjour { BonjourToolView(model: store.bonjourTools) }

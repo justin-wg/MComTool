@@ -42,4 +42,8 @@ jobs:
 
           **English** · For Apple Silicon Macs running macOS 13 or later. Download and unzip the archive, then move MComTool into Applications. Quit the previous version before replacing it. The app is locally signed and has not been notarized by Apple. Choose **MComTool → Check for Updates…** to check again.
           NOTES
+          if [[ -f "docs/releases/$TAG.md" ]]; then
+            printf '\n' >> "$RUNNER_TEMP/release-notes.md"
+            cat "docs/releases/$TAG.md" >> "$RUNNER_TEMP/release-notes.md"
+          fi
           gh release create "$TAG" "$asset" --target "$GITHUB_SHA" --title "MComTool ${TAG#v}" --notes-file "$RUNNER_TEMP/release-notes.md" --generate-notes --latest
